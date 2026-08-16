@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DELE B1 - Prueba de Diagnóstico Interactiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8d7c3 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(139, 69, 19, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #c67c4e 0%, #8b5a3c 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 4px solid #d4a574;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+
+        .info-banner {
+            background: #fef3e6;
+            border-left: 4px solid #c67c4e;
+            padding: 15px 20px;
+            margin: 20px;
+            border-radius: 6px;
+            color: #5c3d2e;
+            font-size: 0.95em;
+        }
+
+        .progress-section {
+            margin: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #5c3d2e;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e8d7c3;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #c67c4e;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c67c4e, #d4a574);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f5e6d3;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.6em;
+            color: #c67c4e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-points {
+            background: #fef3e6;
+            color: #8b5a3c;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .passage {
+            background: #fef3e6;
+            padding: 20px;
+            border-left: 4px solid #c67c4e;
+            margin-bottom: 25px;
+            border-radius: 6px;
+            line-height: 1.8;
+            color: #5c3d2e;
+        }
+
+        .listening-script {
+            background: #e8f4f8;
+            padding: 20px;
+            border-left: 4px solid #5b9cbd;
+            margin-bottom: 25px;
+            border-radius: 6px;
+            display: none;
+            color: #2c3e50;
+            font-style: italic;
+        }
+
+        .listening-script.show {
+            display: block;
+        }
+
+        .script-label {
+            font-weight: 600;
+            color: #5b9cbd;
+            margin-bottom: 10px;
+        }
+
+        .question-group {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #fafaf8;
+            border-radius: 8px;
+            border-left: 3px solid #d4a574;
+        }
+
+        .question {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 1.05em;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-left: 20px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #f5e6d3;
+            border-color: #c67c4e;
+        }
+
+        .option input[type="radio"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #c67c4e;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            margin: 0;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .feedback-icon {
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .correct .feedback-icon::before {
+            content: "✓";
+            color: #28a745;
+        }
+
+        .incorrect .feedback-icon::before {
+            content: "✗";
+            color: #dc3545;
+        }
+
+        .answer-key {
+            font-size: 0.85em;
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 4px;
+            color: #666;
+            display: none;
+        }
+
+        .answer-key.show {
+            display: block;
+        }
+
+        .text-area-section {
+            margin-bottom: 30px;
+        }
+
+        .prompt {
+            background: #e8f4f8;
+            padding: 18px;
+            border-left: 4px solid #5b9cbd;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .prompt-label {
+            font-weight: 700;
+            color: #5b9cbd;
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #d4a574;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            focus: none;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #c67c4e;
+            box-shadow: 0 0 0 3px rgba(198, 124, 78, 0.1);
+        }
+
+        .word-count {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .rubric {
+            background: #fef3e6;
+            padding: 18px;
+            border-radius: 6px;
+            margin-top: 15px;
+            border-left: 4px solid #c67c4e;
+        }
+
+        .rubric-title {
+            font-weight: 700;
+            color: #8b5a3c;
+            margin-bottom: 12px;
+            font-size: 1em;
+        }
+
+        .rubric-item {
+            margin-bottom: 10px;
+            font-size: 0.95em;
+            color: #5c3d2e;
+        }
+
+        .rubric-item strong {
+            color: #c67c4e;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #c67c4e, #8b5a3c);
+            color: white;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(198, 124, 78, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #5b9cbd;
+            color: white;
+            min-width: 150px;
+        }
+
+        .btn-secondary:hover {
+            background: #4a7fa3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(91, 156, 189, 0.3);
+        }
+
+        .btn-toggle {
+            background: #d4a574;
+            color: white;
+            min-width: 150px;
+        }
+
+        .btn-toggle:hover {
+            background: #c67c4e;
+            transform: translateY(-2px);
+        }
+
+        .results {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #c67c4e, #8b5a3c);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .total-score {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .pass-fail {
+            font-size: 1.3em;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .pass {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .breakdown-item {
+            background: #fafaf8;
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 4px solid #d4a574;
+        }
+
+        .breakdown-title {
+            font-weight: 700;
+            color: #8b5a3c;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .breakdown-score {
+            font-size: 1.5em;
+            color: #c67c4e;
+            margin-bottom: 5px;
+        }
+
+        .breakdown-percent {
+            font-size: 0.9em;
+            color: #999;
+        }
+
+        .show-answers-toggle {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .breakdown {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary,
+            .btn-toggle {
+                width: 100%;
+            }
+
+            .progress-label {
+                font-size: 0.9em;
+            }
+        }
+
+        .listening-controls {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-script {
+            background: #5b9cbd;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-script:hover {
+            background: #4a7fa3;
+        }
+
+        .hidden-speaker {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 DELE B1 - Prueba de Diagnóstico Interactiva</h1>
+            <p>Prueba de Nivel Intermedio (Destreza Integrada)</p>
+        </div>
+
+        <div class="info-banner">
+            <strong>ℹ️ Instrucciones:</strong> Responde todas las preguntas. Obtendrás retroalimentación inmediata. Al final, haz clic en "Enviar y Calificar" para ver tu puntuación total y desglose por sección. Puntuación mínima para aprobar: <strong>18/30 (60%)</strong>.
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-label">
+                <span>Progreso de Respuestas:</span>
+                <span id="progressText">0/25</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <form id="testForm" class="content">
+            <!-- ============ READING SECTION ============ -->
+            <div class="section" id="readingSection">
+                <div class="section-title">
+                    📖 Comprensión de Lectura
+                    <span class="section-points">5 puntos</span>
+                </div>
+
+                <div class="passage">
+                    <strong>Lectura:</strong> Lee el siguiente texto sobre un viaje a la ciudad de Guanajuato, México.
+                    <br><br>
+                    María es una joven profesional que trabaja en una empresa de tecnología. El mes pasado, decidió tomarse una semana de vacaciones para visitar Guanajuato, una ciudad colonial en el norte de México. Llegó en autobús y se alojó en un pequeño hotel en el centro histórico. Durante su estancia, visitó las minas de plata, probó la gastronomía local y asistió a varios festivales culturales. Lo que más le gustó fue caminar por las calles empedradas y descubrir tiendas de artesanía. María volvió a casa con muchas fotos y la intención de regresar pronto. Piensa que viajar es la mejor manera de conocer nuevas culturas y desconectarse del estrés del trabajo.
+                </div>
+
+                <div class="question-group">
+                    <div class="question">1. ¿Cuál es la profesión de María?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="reading1" value="a" data-correct="false">
+                            <label>a) Es guía turística</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading1" value="b" data-correct="true">
+                            <label>b) Trabaja en una empresa de tecnología</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading1" value="c" data-correct="false">
+                            <label>c) Es fotógrafa profesional</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading1" value="d" data-correct="false">
+                            <label>d) Trabaja en un hotel</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: b) Trabaja en una empresa de tecnología</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">2. ¿Dónde se alojó María en Guanajuato?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="reading2" value="a" data-correct="false">
+                            <label>a) En casa de un amigo</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading2" value="b" data-correct="true">
+                            <label>b) En un pequeño hotel en el centro histórico</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading2" value="c" data-correct="false">
+                            <label>c) En una casa de cambio</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading2" value="d" data-correct="false">
+                            <label>d) En una posada colonial</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: b) En un pequeño hotel en el centro histórico</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">3. ¿Cuál de las siguientes actividades NO hizo María en Guanajuato?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="reading3" value="a" data-correct="false">
+                            <label>a) Visitó las minas de plata</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading3" value="b" data-correct="false">
+                            <label>b) Probó la gastronomía local</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading3" value="c" data-correct="true">
+                            <label>c) Visitó un parque temático</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading3" value="d" data-correct="false">
+                            <label>d) Asistió a festivales culturales</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: c) Visitó un parque temático</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">4. ¿Qué aspecto de Guanajuato le gustó más a María?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="reading4" value="a" data-correct="false">
+                            <label>a) Las playas cercanas</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading4" value="b" data-correct="true">
+                            <label>b) Caminar por calles empedradas y descubrir tiendas de artesanía</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading4" value="c" data-correct="false">
+                            <label>c) Los restaurantes de comida rápida</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading4" value="d" data-correct="false">
+                            <label>d) El clima tropical</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: b) Caminar por calles empedradas y descubrir tiendas de artesanía</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">5. ¿Cuál es la razón principal por la que María quiere regresar a Guanajuato?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="reading5" value="a" data-correct="false">
+                            <label>a) Porque es muy barato</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading5" value="b" data-correct="false">
+                            <label>b) Porque está cerca de su trabajo</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading5" value="c" data-correct="true">
+                            <label>c) Porque piensa que viajar es la mejor manera de conocer nuevas culturas y desconectarse</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="reading5" value="d" data-correct="false">
+                            <label>d) Porque tiene que trabajar más</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: c) Porque piensa que viajar es la mejor manera de conocer nuevas culturas y desconectarse</div>
+                </div>
+            </div>
+
+            <!-- ============ LISTENING SECTION ============ -->
+            <div class="section" id="listeningSection">
+                <div class="section-title">
+                    🎧 Comprensión Auditiva
+                    <span class="section-points">5 puntos</span>
+                </div>
+
+                <div class="listening-controls">
+                    <button type="button" class="btn-script" onclick="toggleListeningScript()">📄 Ver Guión de Escucha</button>
+                    <button type="button" class="btn-script" onclick="speakListeningScript()">🔊 Leer Guión en Voz Alta</button>
+                </div>
+
+                <div class="listening-script" id="listeningScript">
+                    <div class="script-label">Guión de Escucha (Diálogo entre compañeros de trabajo):</div>
+                    <p><strong>Carlos:</strong> Hola María, ¿cómo estuvo tu viaje? Te veo muy feliz.</p>
+                    <p><strong>María:</strong> ¡Fue increíble! Guanajuato es una ciudad fascinante. Visité las minas de plata y comí gastronomía local deliciosa.</p>
+                    <p><strong>Carlos:</strong> ¿Y qué tal el clima? ¿Fue muy caluroso?</p>
+                    <p><strong>María:</strong> No, en realidad fue muy agradable. Aunque hacía un poco de frío por las noches. Ahora quiero regresar con mis amigos.</p>
+                    <p><strong>Carlos:</strong> Claro, te invitaré cuando pueda. Creo que los viajes son importantes para la salud mental.</p>
+                </div>
+
+                <div class="info-banner" style="margin: 20px;">
+                    <strong>Instrucciones:</strong> Haz clic en "Ver Guión de Escucha" para leer el diálogo. Puedes hacer clic en "Leer Guión en Voz Alta" para escuchar la pronunciación (usando síntesis de voz). Luego responde las preguntas.
+                </div>
+
+                <div class="question-group">
+                    <div class="question">6. ¿Cuáles fueron las dos cosas que María disfrutó más en su viaje?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="listening1" value="a" data-correct="false">
+                            <label>a) Las playas y los restaurantes modernos</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening1" value="b" data-correct="true">
+                            <label>b) Las minas de plata y la gastronomía local</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening1" value="c" data-correct="false">
+                            <label>c) El clima tropical y los hoteles lujosos</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening1" value="d" data-correct="false">
+                            <label>d) Los festivales y las tiendas de ropa</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: b) Las minas de plata y la gastronomía local</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">7. ¿Cómo fue el clima en Guanajuato según María?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="listening2" value="a" data-correct="false">
+                            <label>a) Muy caluroso durante el día y muy frío por la noche</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening2" value="b" data-correct="true">
+                            <label>b) Agradable, aunque un poco frío por las noches</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening2" value="c" data-correct="false">
+                            <label>c) Muy lluvioso y desagradable</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening2" value="d" data-correct="false">
+                            <label>d) Extremadamente frío durante el día</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: b) Agradable, aunque un poco frío por las noches</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">8. ¿Quién es Carlos en relación con María?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="listening3" value="a" data-correct="false">
+                            <label>a) Su hermano</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening3" value="b" data-correct="true">
+                            <label>b) Su compañero de trabajo</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening3" value="c" data-correct="false">
+                            <label>c) Su jefe</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening3" value="d" data-correct="false">
+                            <label>d) Su amigo de la infancia</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: b) Su compañero de trabajo</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">9. ¿Qué intención expresó Carlos al final de la conversación?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="listening4" value="a" data-correct="false">
+                            <label>a) Viajar solo a Guanajuato muy pronto</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening4" value="b" data-correct="true">
+                            <label>b) Invitar a María a viajar cuando pueda</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening4" value="c" data-correct="false">
+                            <label>c) No le interesa viajar porque es muy caro</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening4" value="d" data-correct="false">
+                            <label>d) Trabajar más para tener vacaciones</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: b) Invitar a María a viajar cuando pueda</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">10. ¿Cuál es la opinión de Carlos sobre los viajes?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="listening5" value="a" data-correct="false">
+                            <label>a) Son muy costosos y no valen la pena</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening5" value="b" data-correct="true">
+                            <label>b) Son importantes para la salud mental</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening5" value="c" data-correct="false">
+                            <label>c) Solo deberían hacerlos durante el verano</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="listening5" value="d" data-correct="false">
+                            <label>d) Prefiere quedarse en casa trabajando</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: b) Son importantes para la salud mental</div>
+                </div>
+            </div>
+
+            <!-- ============ GRAMMAR & VOCABULARY SECTION ============ -->
+            <div class="section" id="grammarSection">
+                <div class="section-title">
+                    🎓 Gramática y Vocabulario
+                    <span class="section-points">10 puntos</span>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">11. Elige la forma correcta del verbo en pretérito: "Ayer _____ una reunión importante en la oficina."</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="grammar1" value="a" data-correct="false">
+                            <label>a) tengo</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar1" value="b" data-correct="false">
+                            <label>b) tenía</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar1" value="c" data-correct="true">
+                            <label>c) tuve</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar1" value="d" data-correct="false">
+                            <label>d) tendré</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: c) tuve (pretérito simple)</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">12. Completa con ser o estar: "El café _____ delicioso esta mañana."</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="grammar2" value="a" data-correct="true">
+                            <label>a) está</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar2" value="b" data-correct="false">
+                            <label>b) es</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar2" value="c" data-correct="false">
+                            <label>c) se es</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar2" value="d" data-correct="false">
+                            <label>d) está siendo</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: a) está (condición temporal)</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">13. Elige la preposición correcta: "Estudiamos _____ dos años para este examen."</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="grammar3" value="a" data-correct="true">
+                            <label>a) durante</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar3" value="b" data-correct="false">
+                            <label>b) desde</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar3" value="c" data-correct="false">
+                            <label>c) para</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar3" value="d" data-correct="false">
+                            <label>d) por</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: a) durante (duración de una acción)</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">14. Completa con el futuro simple: "El próximo año, yo _____ mi maestría."</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="grammar4" value="a" data-correct="false">
+                            <label>a) termino</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar4" value="b" data-correct="true">
+                            <label>b) terminaré</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar4" value="c" data-correct="false">
+                            <label>c) terminaba</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar4" value="d" data-correct="false">
+                            <label>d) voy a terminar</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: b) terminaré (futuro simple)</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">15. Elige la forma correcta del subjuntivo: "Espero que tú _____ a la fiesta el viernes."</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="grammar5" value="a" data-correct="false">
+                            <label>a) vienes</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar5" value="b" data-correct="true">
+                            <label>b) vengas</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar5" value="c" data-correct="false">
+                            <label>c) vienes</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar5" value="d" data-correct="false">
+                            <label>d) venías</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: b) vengas (subjuntivo con verbo de esperanza)</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">16. Completa con por o para: "Este regalo es _____ ti, porque eres mi mejor amiga."</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="grammar6" value="a" data-correct="true">
+                            <label>a) para</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar6" value="b" data-correct="false">
+                            <label>b) por</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar6" value="c" data-correct="false">
+                            <label>c) de</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar6" value="d" data-correct="false">
+                            <label>d) con</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: a) para (destinatario/beneficiario)</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">17. Elige el conector correcto: "No quiero ir al cine, _____ estoy muy cansada."</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="grammar7" value="a" data-correct="false">
+                            <label>a) aunque</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar7" value="b" data-correct="true">
+                            <label>b) porque</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar7" value="c" data-correct="false">
+                            <label>c) entonces</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar7" value="d" data-correct="false">
+                            <label>d) pero</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: b) porque (expresa causa/razón)</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">18. Completa con el imperfecto: "Cuando _____ pequeño, siempre iba a la playa con mi familia."</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="grammar8" value="a" data-correct="true">
+                            <label>a) era</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar8" value="b" data-correct="false">
+                            <label>b) fui</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar8" value="c" data-correct="false">
+                            <label>c) seré</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar8" value="d" data-correct="false">
+                            <label>d) soy</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: a) era (imperfecto, acción habitual en el pasado)</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">19. ¿Cuál es el sinónimo de "asistir" en este contexto: "Mañana asistiremos a una conferencia sobre tecnología."?</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="grammar9" value="a" data-correct="true">
+                            <label>a) Acudir</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar9" value="b" data-correct="false">
+                            <label>b) Ayudar</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar9" value="c" data-correct="false">
+                            <label>c) Resistir</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar9" value="d" data-correct="false">
+                            <label>d) Organizar</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: a) Acudir (ir a un lugar, presenciar)</div>
+                </div>
+
+                <div class="question-group">
+                    <div class="question">20. Completa con el relativo correcto: "La empresa _____ trabaja mi hermana acaba de ganar un premio."</div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="grammar10" value="a" data-correct="true">
+                            <label>a) en que</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar10" value="b" data-correct="false">
+                            <label>b) que</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar10" value="c" data-correct="false">
+                            <label>c) donde</label>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="grammar10" value="d" data-correct="false">
+                            <label>d) cuya</label>
+                        </label>
+                    </div>
+                    <div class="answer-key">✓ Respuesta correcta: a) en que (pronombre relativo con preposición "en")</div>
+                </div>
+            </div>
+
+            <!-- ============ WRITING SECTION ============ -->
+            <div class="section" id="writingSection">
+                <div class="section-title">
+                    ✍️ Expresión Escrita
+                    <span class="section-points">5 puntos</span>
+                </div>
+
+                <div class="text-area-section">
+                    <div class="prompt">
+                        <div class="prompt-label">Prompt de Escritura:</div>
+                        <p>Imagina que acabas de regresar de unas vacaciones memorables. Escribe un correo electrónico corto (40–60 palabras) a un amigo contando sobre tu viaje: qué lugar visitaste, qué hiciste allá, qué te gustó más y si volverías. Sé específico y usa al menos dos tiempos verbales diferentes.</p>
+                    </div>
+
+                    <textarea id="writingText" placeholder="Escribe tu respuesta aquí (40-60 palabras)..." maxlength="200"></textarea>
+                    <div class="word-count">
+                        Palabras: <span id="wordCount">0</span> / 60 (mínimo: 40)
+                    </div>
+
+                    <div class="rubric">
+                        <div class="rubric-title">📋 Rúbrica de Autoevaluación (Escritura):</div>
+                        <div class="rubric-item">
+                            <strong>Contenido:</strong> ¿Mencioné el lugar, actividades, qué me gustó y si volviría? (2 puntos)
+                        </div>
+                        <div class="rubric-item">
+                            <strong>Coherencia y Organización:</strong> ¿Las ideas están conectadas lógicamente? ¿Es fácil de seguir? (1 punto)
+                        </div>
+                        <div class="rubric-item">
+                            <strong>Precisión Gramatical:</strong> ¿Usé correctamente al menos dos tiempos verbales? ¿Hay errores graves de gramática? (1 punto)
+                        </div>
+                        <div class="rubric-item">
+                            <strong>Extensión:</strong> ¿Escribí entre 40-60 palabras? (0.5 puntos)
+                        </div>
+                        <div class="rubric-item">
+                            <strong>Riqueza Léxica:</strong> ¿Usé vocabulario B1 apropiado y variado? (0.5 puntos)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ SPEAKING SECTION ============ -->
+            <div class="section" id="speakingSection">
+                <div class="section-title">
+                    🗣️ Expresión Oral
+                    <span class="section-points">5 puntos</span>
+                </div>
+
+                <div class="text-area-section">
+                    <div class="prompt">
+                        <div class="prompt-label">Prompt de Expresión Oral:</div>
+                        <p>Describe tu rutina diaria en 1–2 minutos. Incluye: la hora a la que te despiertas, tus actividades principales, tus hábitos, lo que más disfrutas hacer y tus planes futuros. Habla de forma clara, con coherencia, usando variedad de vocabulario y tiempos verbales.</p>
+                    </div>
+
+                    <textarea id="speakingText" placeholder="Transcribe tu respuesta oral aquí (aproximadamente 100-150 palabras para 1-2 minutos)..." maxlength="500"></textarea>
+                    <div class="word-count">
+                        Palabras: <span id="wordCountSpeaking">0</span> / 150 (aproximado para 1-2 min)
+                    </div>
+
+                    <div class="rubric">
+                        <div class="rubric-title">📋 Rúbrica de Autoevaluación (Expresión Oral):</div>
+                        <div class="rubric-item">
+                            <strong>Contenido y Relevancia:</strong> ¿Cubrí todos los puntos de la pregunta? (1.5 puntos)
+                        </div>
+                        <div class="rubric-item">
+                            <strong>Fluidez y Coherencia:</strong> ¿Mi respuesta fue fluida? ¿Las ideas están conectadas lógicamente? (1.5 puntos)
+                        </div>
+                        <div class="rubric-item">
+                            <strong>Precisión Gramatical:</strong> ¿Usé tiempos verbales correctamente? ¿Concordancia sujeto-verbo? (1 punto)
+                        </div>
+                        <div class="rubric-item">
+                            <strong>Riqueza Léxica y Fraseología:</strong> ¿Usé vocabulario variado y expresiones propias del B1? (0.5 puntos)
+                        </div>
+                        <div class="rubric-item">
+                            <strong>Pronunciación y Entonación:</strong> (Para la evaluación en vivo) ¿Mi pronunciación fue clara? (0.5 puntos)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ CONTROLS ============ -->
+            <div class="controls">
+                <button type="button" class="btn-secondary" onclick="resetTest()">🔄 Reiniciar Prueba</button>
+                <button type="submit" class="btn-primary" onclick="submitTest(event)">✓ Enviar y Calificar</button>
+            </div>
+
+            <!-- ============ RESULTS ============ -->
+            <div class="results" id="results">
+                <div class="show-answers-toggle">
+                    <button type="button" class="btn-toggle" onclick="toggleAnswerKeys()">👁️ Mostrar/Ocultar Respuestas Correctas</button>
+                </div>
+
+                <div class="score-display">
+                    <div class="total-score" id="totalScore">0/30</div>
+                    <div style="font-size: 1.1em; margin-bottom: 15px;">
+                        Porcentaje: <span id="percentage">0</span>%
+                    </div>
+                    <div class="pass-fail" id="passFail">-</div>
+                </div>
+
+                <div class="breakdown" id="breakdown"></div>
+
+                <div class="info-banner" style="margin: 20px;">
+                    <strong>📚 Análisis de tu Desempeño:</strong>
+                    <div id="feedback" style="margin-top: 10px; line-height: 1.8;"></div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // ========== HELPER FUNCTIONS ==========
+        function updateProgress() {
+            const totalQuestions = 25;
+            let answeredCount = 0;
+
+            // Count MCQs
+            const mcqs = document.querySelectorAll('input[type="radio"]');
+            mcqs.forEach(radio => {
+                if (radio.checked) answeredCount++;
+            });
+
+            // Count Writing (non-empty)
+            const writingText = document.getElementById('writingText').value.trim();
+            if (writingText.length > 0) answeredCount++;
+
+            // Count Speaking (non-empty)
+            const speakingText = document.getElementById('speakingText').value.trim();
+            if (speakingText.length > 0) answeredCount++;
+
+            const percentage = Math.round((answeredCount / totalQuestions) * 100);
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = answeredCount + '/' + totalQuestions;
+        }
+
+        function countWords(text) {
+            return text.trim().split(/\s+/).filter(word => word.length > 0).length;
+        }
+
+        // ========== LISTENING SCRIPT CONTROL ==========
+        function toggleListeningScript() {
+            const script = document.getElementById('listeningScript');
+            script.classList.toggle('show');
+        }
+
+        function speakListeningScript() {
+            if ('speechSynthesis' in window) {
+                const scriptText = `Carlos: Hola María, ¿cómo estuvo tu viaje? Te veo muy feliz.
+                María: ¡Fue increíble! Guanajuato es una ciudad fascinante. Visité las minas de plata y comí gastronomía local deliciosa.
+                Carlos: ¿Y qué tal el clima? ¿Fue muy caluroso?
+                María: No, en realidad fue muy agradable. Aunque hacía un poco de frío por las noches. Ahora quiero regresar con mis amigos.
+                Carlos: Claro, te invitaré cuando pueda. Creo que los viajes son importantes para la salud mental.`;
+
+                const utterance = new SpeechSynthesisUtterance(scriptText);
+                utterance.lang = 'es-ES';
+                utterance.rate = 0.9;
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('La síntesis de voz no es compatible con tu navegador.');
+            }
+        }
+
+        // ========== FORM INTERACTIONS ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            // Radio button feedback
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const option = this.closest('.option');
+                    const isCorrect = this.dataset.correct === 'true';
+
+                    // Remove previous states
+                    option.classList.remove('correct', 'incorrect');
+
+                    // Add new state
+                    if (isCorrect) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                    }
+
+                    // Update progress
+                    updateProgress();
+                });
+            });
+
+            // Text area word count
+            document.getElementById('writingText').addEventListener('input', function() {
+                const words = countWords(this.value);
+                document.getElementById('wordCount').textContent = words;
+                updateProgress();
+            });
+
+            document.getElementById('speakingText').addEventListener('input', function() {
+                const words = countWords(this.value);
+                document.getElementById('wordCountSpeaking').textContent = words;
+                updateProgress();
+            });
+        });
+
+        // ========== FORM SUBMISSION & SCORING ==========
+        function submitTest(event) {
+            event.preventDefault();
+
+            let totalScore = 0;
+            const scores = {
+                reading: 0,
+                listening: 0,
+                grammar: 0,
+                writing: 0,
+                speaking: 0
+            };
+
+            // ===== READING (5 points) =====
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="reading${i}"]:checked`);
+                if (selected && selected.dataset.correct === 'true') {
+                    scores.reading += 1;
+                    totalScore += 1;
+                }
+            }
+
+            // ===== LISTENING (5 points) =====
+            for (let i = 1; i <= 5; i++) {
+                const selected = document.querySelector(`input[name="listening${i}"]:checked`);
+                if (selected && selected.dataset.correct === 'true') {
+                    scores.listening += 1;
+                    totalScore += 1;
+                }
+            }
+
+            // ===== GRAMMAR & VOCAB (10 points) =====
+            for (let i = 1; i <= 10; i++) {
+                const selected = document.querySelector(`input[name="grammar${i}"]:checked`);
+                if (selected && selected.dataset.correct === 'true') {
+                    scores.grammar += 1;
+                    totalScore += 1;
+                }
+            }
+
+            // ===== WRITING (5 points - self-evaluation guidance) =====
+            const writingText = document.getElementById('writingText').value.trim();
+            const writingWords = countWords(writingText);
+            let writingScore = 0;
+
+            if (writingText.length > 0) {
+                // Self-scoring based on rubric
+                writingScore = 2; // Base for content attempt
+                if (writingWords >= 40 && writingWords <= 60) writingScore += 1.5;
+                else if (writingWords >= 35 && writingWords <= 65) writingScore += 1;
+                else writingScore += 0.5;
+
+                if (writingText.includes('fui') || writingText.includes('era') || writingText.includes('visité') || writingText.includes('fue')) {
+                    writingScore += 1;
+                } else {
+                    writingScore += 0.5;
+                }
+
+                writingScore = Math.min(5, writingScore);
+            }
+
+            scores.writing = Math.round(writingScore * 100) / 100;
+            totalScore += scores.writing;
+
+            // ===== SPEAKING (5 points - self-evaluation guidance) =====
+            const speakingText = document.getElementById('speakingText').value.trim();
+            const speakingWords = countWords(speakingText);
+            let speakingScore = 0;
+
+            if (speakingText.length > 0) {
+                speakingScore = 1.5; // Base for content attempt
+                if (speakingWords >= 100 && speakingWords <= 150) speakingScore += 1.5;
+                else if (speakingWords >= 80 && speakingWords <= 170) speakingScore += 1;
+                else speakingScore += 0.5;
+
+                const hasMultipleVerbs = (speakingText.match(/me despier|rutina|activi|plan|disfrut/gi) || []).length >= 3;
+                if (hasMultipleVerbs) speakingScore += 1.5;
+                else speakingScore += 0.5;
+
+                if (speakingText.split(/[.!?]+/).length > 2) {
+                    speakingScore += 0.5;
+                }
+
+                speakingScore = Math.min(5, speakingScore);
+            }
+
+            scores.speaking = Math.round(speakingScore * 100) / 100;
+            totalScore += scores.speaking;
+
+            // Round total
+            totalScore = Math.round(totalScore * 100) / 100;
+
+            // Display results
+            displayResults(totalScore, scores);
+        }
+
+        function displayResults(totalScore, scores) {
+            const results = document.getElementById('results');
+            const percentage = Math.round((totalScore / 30) * 100);
+            const passed = totalScore >= 18;
+
+            // Total score
+            document.getElementById('totalScore').textContent = totalScore.toFixed(2) + '/30';
+            document.getElementById('percentage').textContent = percentage;
+
+            // Pass/Fail
+            const passFail = document.getElementById('passFail');
+            if (passed) {
+                passFail.textContent = '✓ APROBADO (60%+)';
+                passFail.classList.remove('fail');
+                passFail.classList.add('pass');
+            } else {
+                passFail.textContent = '✗ NO APROBADO (Menos del 60%)';
+                passFail.classList.remove('pass');
+                passFail.classList.add('fail');
+            }
+
+            // Breakdown
+            const breakdown = document.getElementById('breakdown');
+            breakdown.innerHTML = `
+                <div class="breakdown-item">
+                    <div class="breakdown-title">📖 Comprensión Lectora</div>
+                    <div class="breakdown-score">${scores.reading}/5</div>
+                    <div class="breakdown-percent">${Math.round((scores.reading / 5) * 100)}%</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-title">🎧 Comprensión Auditiva</div>
+                    <div class="breakdown-score">${scores.listening}/5</div>
+                    <div class="breakdown-percent">${Math.round((scores.listening / 5) * 100)}%</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-title">🎓 Gramática y Vocabulario</div>
+                    <div class="breakdown-score">${scores.grammar}/10</div>
+                    <div class="breakdown-percent">${Math.round((scores.grammar / 10) * 100)}%</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-title">✍️ Expresión Escrita</div>
+                    <div class="breakdown-score">${scores.writing.toFixed(2)}/5</div>
+                    <div class="breakdown-percent">${Math.round((scores.writing / 5) * 100)}%</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-title">🗣️ Expresión Oral</div>
+                    <div class="breakdown-score">${scores.speaking.toFixed(2)}/5</div>
+                    <div class="breakdown-percent">${Math.round((scores.speaking / 5) * 100)}%</div>
+                </div>
+            `;
+
+            // Feedback
+            const feedback = document.getElementById('feedback');
+            let feedbackText = '';
+
+            if (passed) {
+                feedbackText = '<strong style="color: #28a745;">¡Excelente! ¡Has aprobado la prueba DELE B1!</strong><br>';
+            } else {
+                feedbackText = '<strong style="color: #dc3545;">Necesitas practicar más. Aquí hay sugerencias:</strong><br>';
+            }
+
+            if (scores.reading < 3) feedbackText += '• <strong>Lectura:</strong> Practica lectura comprensiva con textos auténticos.<br>';
+            if (scores.listening < 3) feedbackText += '• <strong>Escucha:</strong> Escucha podcasts y videos en español regularmente.<br>';
+            if (scores.grammar < 6) feedbackText += '• <strong>Gramática:</strong> Revisa tiempos verbales y preposiciones frecuentes.<br>';
+            if (scores.writing < 3) feedbackText += '• <strong>Escritura:</strong> Practica escribiendo correos cortos y descripciones.<br>';
+            if (scores.speaking < 3) feedbackText += '• <strong>Oral:</strong> Practica hablar en voz alta y grábate para auto-evaluarte.<br>';
+
+            if (passed && scores.reading >= 4 && scores.listening >= 4 && scores.grammar >= 8) {
+                feedbackText += '<br><strong>🌟 Fortalezas detectadas:</strong> Tu comprensión y gramática son excelentes. Continúa practicando escritura y expresión oral.';
+            }
+
+            feedback.innerHTML = feedbackText;
+
+            results.classList.add('show');
+            window.scrollTo({ top: results.offsetTop, behavior: 'smooth' });
+        }
+
+        function resetTest() {
+            document.getElementById('testForm').reset();
+            document.getElementById('results').classList.remove('show');
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('correct', 'incorrect', 'disabled');
+            });
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleAnswerKeys() {
+            const keys = document.querySelectorAll('.answer-key');
+            keys.forEach(key => {
+                key.classList.toggle('show');
+            });
+        }
+    </script>
+</body>
+</html>
